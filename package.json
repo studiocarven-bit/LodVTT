@@ -1,0 +1,17 @@
+{
+  "name": "lodvtt",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A self-hosted virtual tabletop compatible with fifth edition (SRD 5.1 and 5.2).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

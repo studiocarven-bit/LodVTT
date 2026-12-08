@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send to my table</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+  .inbox { max-width: 440px; width: 100%; padding: 22px 24px; background: var(--surface); border: 1px solid var(--edge); border-radius: 4px; box-shadow: 0 8px 24px rgba(40, 25, 10, .25); }
+  .inbox h1 { margin: 0 0 6px; font-family: var(--font-label); font-size: 20px; letter-spacing: .06em; color: var(--accent); }
+  .inbox p { margin: 6px 0; }
+  .inbox .dim { color: var(--text-dim); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="inbox">
+  <h1 id="head">Send to my table</h1>
+  <p id="msg">Working…</p>
+  <p id="sub" class="dim"></p>
+</div>
+<script>
+(function () {
+  // Pages arrive in the address after "#" (which never leaves this browser), wait in this browser's storage,
+  // and the GM's open table picks them up in Codex → Import.
+  var KEY = 'importInbox';
+  var say = function (head, msg, sub) {
+    document.getElementById('head').textContent = head;
+    document.getElementById('msg').textContent = msg;
+    document.getElementById('sub').textContent = sub || '';
+  };
+  var page = null;
+  try { page = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { page = null; }
+  history.replaceState(null, '', location.pathname);
+  if (!page || typeof page.text !== 'string' || !page.text.trim()) {
+    say('Send to my table', 'Nothing came through.', 'Open a page on D&D Beyond, then click the "Send to my table" bookmark.');
+    return;
+  }
+  var item = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    title: String(page.title || 'Untitled page').slice(0, 80),
+    url: String(page.url || '').slice(0, 500),
+    source: String(page.source || '').slice(0, 60),
+    text: page.text,
+    at: Date.now(),
+  };
+  var queue = [];
+  try { queue = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { queue = []; }
+  if (!Array.isArray(queue)) queue = [];
+  queue = queue.filter(function (q) { return q.url !== item.url || q.text !== item.text; }).slice(-19);
+  queue.push(item);
+  try {
+    localStorage.setItem(KEY, JSON.stringify(queue));
+  } catch (e) {
+    say('Not sent', "There's no room left to hold this page.", 'Open your table, load or clear the pages waiting in Codex → Import, then send this one again.');
+    return;
+  }
+  var kb = Math.max(1, Math.round(item.text.length / 1024));
+  say('Sent', '“' + item.title + '” (' + kb + ' KB) is waiting in your table.', 'Checking for your table…');
+  var heard = false;
+  var ch = 'BroadcastChannel' in window ? new BroadcastChannel('table-inbox') : null;
+  if (ch) {
+    ch.onmessage = function (e) {
+      if (!e.data || e.data.type !== 'got' || e.data.id !== item.id || heard) return;
+      heard = true;
+      say('Sent', '“' + item.title + '” is open in your table’s Codex → Import.', 'This window will close by itself.');
+      setTimeout(function () { window.close(); }, 1400);
+    };
+    ch.postMessage({ type: 'new', id: item.id });
+  }
+  setTimeout(function () {
+    if (!heard) say('Saved', '“' + item.title + '” is waiting for you.', 'Open your table as GM in this browser and go to Codex → Import to load it. You can close this window.');
+  }, 1500);
+})();
+</script>
+</body>
+</html>

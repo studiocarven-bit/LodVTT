@@ -1,0 +1,10 @@
+Your additions
+Spells, feats and stat blocks you write yourself go here, in the same layout as the SRD (a name line, then "Level 1 Evocation (Wizard)", and so on). Then use Campaigns -> Read the books folder. Anything here replaces an SRD entry of the same name.
+
+Ember Lash
+Level 1 Evocation (Wizard)
+Casting Time: Action
+Range: 30 feet
+Components: V, S
+Duration: Instantaneous
+A whip of embers strikes one creature. Make a ranged spell attack. On a hit, the target takes 2d8 Fire damage.

@@ -1,0 +1,21 @@
+node_modules/
+
+# Your table's own data: campaigns, players, uploads and the GM key
+data/
+data-backup*/
+
+# Your own books and notes (only the free SRD 5.2 is part of the project)
+books/*
+!books/srd-5.2.1/
+!books/example-additions.txt
+
+# Your own token art
+public/tokens/*
+!public/tokens/README.md
+public/srd/token-map.json
+
+# Editor and tool folders
+.claude/
+.vscode/
+*.log
+.env

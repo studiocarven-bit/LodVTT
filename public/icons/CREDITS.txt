@@ -1,0 +1,197 @@
+Icons used by LodVTT
+
+Game-icons.net icons (https://game-icons.net) are licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Noun Project icons (https://thenounproject.com) are licensed CC BY 3.0.
+Icons from mikiko.art (condition icons and coins) are licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The list of authors comes from the Foundry dnd5e system (https://github.com/foundryvtt/dnd5e), which collected these icons.
+
+/currency/copper.webp — from mikiko.art
+/currency/electrum.webp — from mikiko.art
+/currency/gold.webp — from mikiko.art
+/currency/platinum.webp — from mikiko.art
+/currency/silver.webp — from mikiko.art
+/svg/abilities/charisma.svg — "Eagle" by Minh Do from https://thenounproject.com/icon/eagle-6257667/
+/svg/abilities/constitution.svg — "Bear" by CC0hort from https://thenounproject.com/icon/bear-6278192/
+/svg/abilities/dexterity.svg — "Cat" by styleaaa from https://thenounproject.com/icon/cat-5839760/
+/svg/abilities/intelligence.svg — "Fox" by Maxim Kulikov from https://thenounproject.com/icon/fox-6431555/
+/svg/abilities/strength.svg — "bull" by Maxim Kulikov from https://thenounproject.com/icon/bull-6431581/
+/svg/abilities/wisdom.svg — "Owl" by Brad https://thenounproject.com/icon/owl-6336446/
+/svg/ability-score-improvement.svg — "Weight lifting" by Delapouite under CC BY 3.0
+/svg/action/attack.svg — "Sword wound" by Lorc under CC BY 3.0
+/svg/action/command.svg — "Sonic shout" by Lorc under CC BY 3.0
+/svg/action/dash.svg — "Sprint" by Lorc under CC BY 3.0
+/svg/action/disarm.svg — "Drop weapon" by Skoll under CC BY 3.0
+/svg/action/disengage.svg — "Dodging" by Lorc under CC BY 3.0
+/svg/action/dodge.svg — from mikiko.art
+/svg/action/enlarge.svg — "Expand" by Delapouite under CC BY 3.0
+/svg/action/help.svg — "Slap" by Lorc under CC BY 3.0
+/svg/action/hide.svg — "Hidden icon" by Lorc under CC BY 3.0
+/svg/action/influence.svg — "Convince" by Delapouite under CC BY 3.0
+/svg/action/magic.svg — "Magic swirl" by Lorc under CC BY 3.0
+/svg/action/move.svg — "Journey" by Lorc under CC BY 3.0
+/svg/action/opportunity-attack.svg — "Blade drag" by Lorc under CC BY 3.0
+/svg/action/pull.svg — "Pull" by Delapouite under CC BY 3.0
+/svg/action/push.svg — "Push" by Delapouite under CC BY 3.0
+/svg/action/reaction.svg — "Rapid sharing arrow" by Lorc under CC BY 3.0
+/svg/action/ready.svg — "Sands of time" by Lorc under CC BY 3.0
+/svg/action/reduce-damage.svg — "Divert" by Lorc under CC BY 3.0
+/svg/action/reduce.svg — "Contract" by Delapouite under CC BY 3.0
+/svg/action/reroll.svg — "Rolling dice cup" by Delapouite under CC BY 3.0
+/svg/action/restore-use.svg — "Orb direction" by Lorc under CC BY 3.0
+/svg/action/roll-bonus.svg — "Perspective dice 6" by Delapouite under CC BY 3.0 (modified)
+/svg/action/roll-penalty.svg — "Perspective dice 6" by Delapouite under CC BY 3.0 (modified)
+/svg/action/search.svg — "Crow's nest" by Delapouite under CC BY 3.0
+/svg/action/study.svg — "Read" by Skoll under CC BY 3.0
+/svg/action/swap.svg — "Back and forth" by Lorc under CC BY 3.0
+/svg/action/trip.svg — "Tripwire" by Lorc under CC BY 3.0
+/svg/action/utilize.svg — "Button finger" by Delapouite under CC BY 3.0
+/svg/active-effects/enchantment.svg — "Rune sword" by Lorc under CC BY 3.0 & "Magic axe" by Delapouite under CC BY 3.0
+/svg/active-effects/standard.svg — "Embraced energy" by Lorc under CC BY 3.0
+/svg/activity/attack.svg — "Sword clash" by Lorc under CC BY 3.0
+/svg/activity/cast.svg — "Orb wand" by Willdabeast under CC BY 3.0 & "Fairy wand" by Lorc under CC BY 3.0
+/svg/activity/check.svg — "Juggler" by Lorc under CC BY 3.0
+/svg/activity/damage.svg — "Earth spit" by Lorc under CC BY 3.0
+/svg/activity/enchant.svg — "Rune sword" by Lorc under CC BY 3.0 & "Magic axe" by Delapouite under CC BY 3.0
+/svg/activity/forward.svg — "Tron arrow" by Lorc under CC BY 3.0
+/svg/activity/heal.svg — "Health increase" by sbed under CC BY 3.0
+/svg/activity/order.svg — "Pointing" by Lord under CC BY 3.0
+/svg/activity/save.svg — "Shield reflect" by Lorc under CC BY 3.0
+/svg/activity/summon.svg — "Pentagram rose" by Lorc under CC BY 3.0
+/svg/activity/teleport.svg — "Teleport" by Lorc under CC BY 3.0
+/svg/activity/transform.svg — "Frog prince" by Delapouite under CC BY 3.0
+/svg/activity/utility.svg — "Spanner" by Lorc under CC BY 3.0
+/svg/actors/character.svg — "adventurer female" by Maxicons from https://thenounproject.com/icon/adventurer-female-4016867/
+/svg/actors/encounter.svg — "Sverd I Fjell" by Delapouite under CC BY 3.0
+/svg/actors/faction.svg — "Crenulated shield" by Lorc under CC BY 3.0
+/svg/actors/group.svg — "Tattered banner" by Lorc under CC BY 3.0
+/svg/actors/npc.svg — "Spiked dragon head" by Delapouite under CC BY 3.0
+/svg/actors/vehicle.svg — "Ship's wheel" by Delapouite under CC BY 3.0
+/svg/advancement/modify-item.svg — "Anvil impact" by Lorc under CC BY 3.0
+/svg/backpack.svg — "Light backpack" by Delapouite under CC BY 3.0
+/svg/behaviors/antimagic.svg — "Magic swirl" by Lorc under CC BY 3.0
+/svg/behaviors/apply-active-effect.svg — "Aura" by Lorc under CC BY 3.0
+/svg/behaviors/difficult-terrain.svg — "Falling rocks" by Delapouite under CC BY 3.0
+/svg/checked-shield.svg — "Checked Shield" by Lorc under CC BY 3.0
+/svg/damage/acid.svg — "Fizzling flask" by Lorc under CC BY 3.0
+/svg/damage/all.svg — "Triple plier" by Lorc under CC BY 3.0
+/svg/damage/bludgeoning.svg — "Claw hammer" by Lorc under CC BY 3.0
+/svg/damage/cold.svg — "Frozen orb" by Lorc under CC BY 3.0
+/svg/damage/fire.svg — "Flamer" by sbed under CC BY 3.0
+/svg/damage/force.svg — "Ringed beam" by Lorc under CC BY 3.0
+/svg/damage/healing.svg — "Caduceus" by Delapouite under CC BY 3.0
+/svg/damage/lightning.svg — "Lightning helix" by Lorc under CC BY 3.0
+/svg/damage/maxhp.svg — "Cheerful" by Lorc under CC BY 3.0
+/svg/damage/necrotic.svg — "Burning skull" by Skoll under CC BY 3.0
+/svg/damage/piercing.svg — "Supersonic bullet" by Lorc under CC BY 3.0
+/svg/damage/poison.svg — from mikiko.art
+/svg/damage/psychic.svg — "Psychic waves" by Lorc under CC BY 3.0
+/svg/damage/radiant.svg — "Eclipse flair" by Lorc under CC BY 3.0
+/svg/damage/slashing.svg — "Wind slap" by Lorc under CC BY 3.0
+/svg/damage/temphp.svg — "Eternal love" by Delapouite under CC BY 3.0
+/svg/damage/threshold.svg — "Shield bounces" by Lorc under CC BY 3.0
+/svg/damage/thunder.svg — "Tornado discs" by Lorc under CC BY 3.0
+/svg/facilities/build.svg — "Concrete bag" by Delapouite under CC BY 3.0
+/svg/facilities/change.svg — "Cycle" by Lorc under CC BY 3.0
+/svg/facilities/craft.svg — "Anvil" by Lorc under CC BY 3.0
+/svg/facilities/empower.svg — "Pentacle" by Skoll under CC BY 3.0
+/svg/facilities/enlarge.svg — "Upgrade" by Delapouite under CC BY 3.0
+/svg/facilities/harvest.svg — "Sickle" by Delapouite under CC BY 3.0
+/svg/facilities/maintain.svg — "Flat Hammer" by Lorc under CC BY 3.0
+/svg/facilities/recruit.svg — "Black Knight Helm" by Delapouite under CC BY 3.0
+/svg/facilities/research.svg — "Enlightenment" by Lorc under CC BY 3.0
+/svg/facilities/trade.svg — "Cash" by Lorc under CC BY 3.0
+/svg/hit-points.svg — "Heart plus" by Zeromancer under CC0 PDD
+/svg/ink-pot.svg — "ink pot" by Creative Stall from https://thenounproject.com/icon/ink-pot-143149/
+/svg/item-choice.svg — "Choice" by Delapouite under CC BY 3.0
+/svg/item-grant.svg — "White book" by Willdabeast under CC BY 3.0
+/svg/items/background.svg — "Trail" by Delapouite under CC BY 3.0
+/svg/items/class.svg — "Warlord helmet" by Caro Asercion under CC BY 3.0
+/svg/items/consumable.svg — "Round potion" by Caro Asercion under CC BY 3.0
+/svg/items/container.svg — "Backpack" by Delapouite under CC BY 3.0
+/svg/items/equipment.svg — "Lamellar" by Lorc under CC BY 3.0
+/svg/items/facility.svg — "Stone tower" by Lorc under CC BY 3.0
+/svg/items/feature.svg — "Round star" by Delapouite under CC BY 3.0
+/svg/items/loot.svg — "Open treasure chest" by Skoll under CC BY 3.0
+/svg/items/race.svg — "Dwarf face" by Delapouite under CC BY 3.0
+/svg/items/renown.svg — "Laurels" by Lorc under CC BY 3.0
+/svg/items/spell.svg — "Pentacle" by Skoll under CC BY 3.0
+/svg/items/subclass.svg — "Elf helmet" by Kier Heyl under CC BY 3.0
+/svg/items/tool.svg — "Stone crafting" by Lorc under CC BY 3.0
+/svg/items/weapon.svg — "Crossed sabers" by Lorc under CC BY 3.0
+/svg/monster.svg — "Spiked dragon head" by Delapouite under CC BY 3.0
+/svg/mouse.svg — "Mouse" by difatama from https://thenounproject.com/icon/mouse-6099417/
+/svg/movement/burrow.svg — "Mole" by Caro Asercion under CC BY 3.0
+/svg/movement/climb.svg — "Mountain climbing" by Caro Asercion under CC BY 3.0
+/svg/movement/crawl.svg — "Half body crawling" by Delapouite under CC BY 3.0
+/svg/movement/fly.svg — "Harpy" by Lorc under CC BY 3.0
+/svg/movement/jump.svg — "Jump across" by Delapouite under CC BY 3.0
+/svg/movement/swim.svg — "Whale tail" by Delapouite under CC BY 3.0
+/svg/movement/walk.svg — "Walking boot" by Lorc under CC BY 3.0
+/svg/original-class.svg — "Barbute" by Lorc under CC BY 3.0
+/svg/properties/magical.svg — "Sparkling sabre icon" by Lorc under CC BY 3.0
+/svg/rosa-shield.svg — "Rosa shield" by Lorc under CC BY 3.0
+/svg/scale-value.svg — "Dice target" by Delapouite under CC BY 3.0
+/svg/size.svg — "Body height" by Delapouite under CC BY 3.0
+/svg/statuses/antimagic.svg — "Magic swirl" by Lorc under CC BY 3.0
+/svg/statuses/bleeding.svg — from mikiko.art
+/svg/statuses/blinded.svg — from mikiko.art
+/svg/statuses/bloodied.svg — "Blood" by Skoll under CC BY 3.0
+/svg/statuses/burning.svg — "Flamer" by sbed under CC BY 3.0
+/svg/statuses/burrowing.svg — "Spade" by Lorc under CC BY 3.0
+/svg/statuses/charmed.svg — from mikiko.art
+/svg/statuses/concentrating.svg — from mikiko.art
+/svg/statuses/cursed.svg — "Ubisoft sun" by Lorc under CC BY 3.0
+/svg/statuses/dead.svg — from mikiko.art
+/svg/statuses/deafened.svg — from mikiko.art
+/svg/statuses/dehydration.svg — "Waterskin" by Delapouite under CC BY 3.0
+/svg/statuses/diseased.svg — "Biohazard" by Lorc under CC BY 3.0
+/svg/statuses/dodging.svg — from mikiko.art
+/svg/statuses/encumbered.svg — "Weight" by YANDI RS from https://thenounproject.com/icon/weight-4551693/
+/svg/statuses/ethereal.svg — "Ghost ally" by Lorc under CC BY 3.0
+/svg/statuses/exceeding-carrying-capacity.svg — "Weight" by YANDI RS from https://thenounproject.com/icon/weight-4551693/
+/svg/statuses/exhaustion-1.svg — from mikiko.art
+/svg/statuses/exhaustion-2.svg — from mikiko.art
+/svg/statuses/exhaustion-3.svg — from mikiko.art
+/svg/statuses/exhaustion-4.svg — from mikiko.art
+/svg/statuses/exhaustion-5.svg — from mikiko.art
+/svg/statuses/exhaustion-6.svg — from mikiko.art
+/svg/statuses/exhaustion.svg — from mikiko.art
+/svg/statuses/falling.svg — "Falling boulder" by Lorc under CC BY 3.0
+/svg/statuses/flying.svg — "Feathered wing" by Lorc under CC BY 3.0
+/svg/statuses/frightened.svg — from mikiko.art
+/svg/statuses/grappled.svg — from mikiko.art
+/svg/statuses/heavily-encumbered.svg — "Weight" by YANDI RS from https://thenounproject.com/icon/weight-4551693/
+/svg/statuses/hiding.svg — "Hidden" by Lorc under CC BY 3.0
+/svg/statuses/hovering.svg — "Wingfoot" by Lorc under CC BY 3.0
+/svg/statuses/incapacitated.svg — from mikiko.art
+/svg/statuses/invisible.svg — from mikiko.art
+/svg/statuses/malnutrition.svg — "Bowl of rice" by Caro Asercion under CC BY 3.0
+/svg/statuses/marked.svg — from mikiko.art
+/svg/statuses/no-opportunity-attacks.svg — "Blade drag" by Lorc under CC BY 3.0
+/svg/statuses/no-reactions.svg — "Rapid sharing arrow" by Lorc under CC BY 3.0
+/svg/statuses/paralyzed.svg — from mikiko.art
+/svg/statuses/petrified.svg — from mikiko.art
+/svg/statuses/poisoned.svg — from mikiko.art
+/svg/statuses/prone.svg — from mikiko.art
+/svg/statuses/restrained.svg — from mikiko.art
+/svg/statuses/silenced.svg — from mikiko.art
+/svg/statuses/sleeping.svg — "Night sleep" by Delapouite under CC BY 3.0
+/svg/statuses/stable.svg — "Bandage roll" by Lorc under CC BY 3.0
+/svg/statuses/stunned.svg — from mikiko.art
+/svg/statuses/suffocation.svg — "Lungs" by Delapouite under CC BY 3.0
+/svg/statuses/surprised.svg — from mikiko.art
+/svg/statuses/transformed.svg — "Flat paw print" by Lorc under CC BY 3.0
+/svg/statuses/unconscious.svg — from mikiko.art
+/svg/subclass.svg — "Elf helmet" by Kier Heyl under CC BY 3.0
+/svg/trait-armor-proficiencies.svg — "Leather armor" by Delapouite under CC BY 3.0
+/svg/trait-condition-immunities.svg — "Frozen body" by Delapouite under CC BY 3.0
+/svg/trait-damage-immunities.svg — "Aura" by Lorc under CC BY 3.0
+/svg/trait-damage-resistances.svg — "Surrounded shield" by Lorc under CC BY 3.0
+/svg/trait-damage-vulnerabilities.svg — "Arm bandage" by Delapouite under CC BY 3.0
+/svg/trait-languages.svg — "Wax tablet" by Delapouite under CC BY 3.0
+/svg/trait-saves.svg — "Dodging" by Lorc under CC BY 3.0
+/svg/trait-skills.svg — "Juggler" by Lorc under CC BY 3.0
+/svg/trait-tool-proficiencies.svg — "Swiss army knife" by Delapouite under CC BY 3.0
+/svg/trait-weapon-proficiencies.svg — "Crossed swords" by Lorc under CC BY 3.0
+/svg/trait.svg — "Scroll unfurled" by Lorc under CC BY 3.0
+/svg/versatile.svg — "Swiss army knife" by Delapouite under CC BY 3.0

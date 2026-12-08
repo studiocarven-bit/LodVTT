@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LodVTT</title>
+  <link rel="icon" href="/lantern/medallion.webp">
+  <link rel="preload" href="/fonts/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/alegreya-sc-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- ———— Join ———— -->
+  <div id="join" class="overlay hidden">
+    <div class="card join-card">
+      <div class="ribbon" aria-hidden="true"></div>
+      <p class="eyebrow" id="join-campaign">A seat by the fire</p>
+      <h1 id="join-title">Who is joining?</h1>
+      <div class="rule" aria-hidden="true"></div>
+
+      <div id="join-pick" class="stack">
+        <p class="muted small">Pick your name. You only make it once, and the GM sees the same name on your hero in every campaign.</p>
+        <div id="join-profiles" class="profile-grid"></div>
+        <div class="join-foot"><button type="button" id="join-gm-btn" class="link">Game Master login</button></div>
+      </div>
+
+      <form id="join-new" class="stack" hidden>
+        <label class="field">Your name
+          <input id="join-new-name" maxlength="40" required autocomplete="off" placeholder="e.g. Sam">
+        </label>
+        <label class="field">Your colour
+          <span class="color-row"><input id="join-new-color" type="color" value="#7b2a1f"><span class="muted small">Used for your rolls and pings</span></span>
+        </label>
+        <button type="submit" class="plaque">Make my profile and join</button>
+        <button type="button" class="link join-back">‹ Back to the list</button>
+      </form>
+
+      <form id="join-gm" class="stack" hidden>
+        <p class="muted small" id="join-key-help">The GM key is in the link the start window printed (the part after <b>?gm=</b>).</p>
+        <label class="field" id="join-key-wrap">GM key
+          <input id="join-key" type="password" autocomplete="off" placeholder="Paste your GM key">
+        </label>
+        <label class="field">Your name at the table
+          <input id="join-gm-name" maxlength="40" required autocomplete="off" placeholder="GM">
+        </label>
+        <label class="field">Your colour
+          <span class="color-row"><input id="join-gm-color" type="color" value="#7b2a1f"></span>
+        </label>
+        <button type="submit" class="plaque">Enter as Game Master</button>
+        <button type="button" class="link join-back">‹ Back to the list</button>
+      </form>
+
+      <form id="join-edit" class="stack" hidden>
+        <label class="field">Your name
+          <input id="join-name" maxlength="40" required autocomplete="nickname">
+        </label>
+        <label class="field">Your colour
+          <span class="color-row"><input id="join-color" type="color" value="#7b2a1f"><span class="muted small">Used for your rolls and pings</span></span>
+        </label>
+        <button type="submit" class="plaque">Save</button>
+        <button type="button" id="join-switch" class="link">Not you? Switch player</button>
+        <button type="button" id="join-cancel" class="link">Close</button>
+      </form>
+      <p id="join-msg" class="join-msg" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- ———— Top bar ———— -->
+  <header id="topbar">
+    <span class="medallion" aria-hidden="true"></span>
+    <span id="campaign-name">LodVTT</span>
+    <span id="role-badge" class="tag"></span>
+    <span id="conn-status" role="status"></span>
+    <div id="presence" aria-label="At the table"></div>
+    <div id="music-ctl" class="music-ctl">
+      <button id="music-btn" class="seat" title="Music volume" aria-label="Music volume" aria-expanded="false">♪</button>
+      <div id="music-pop" class="music-pop" hidden>
+        <div id="music-pop-now" class="hint">No music playing.</div>
+        <label class="field">Your volume <input id="music-my-volume" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+        <label class="check"><input type="checkbox" id="music-mute"> Mute music</label>
+      </div>
+    </div>
+    <button id="table-menu" class="seat gm-only" title="Campaigns and players" hidden>Campaigns</button>
+    <button id="me" class="seat" title="Change your name or colour, or switch player"></button>
+  </header>
+
+  <main>
+    <!-- ———— Map ———— -->
+    <div id="viewport" aria-label="Map">
+      <div id="board">
+        <img id="map-img" alt="" draggable="false" hidden>
+        <div id="grid"></div>
+        <canvas id="sight" hidden></canvas>
+        <canvas id="fog" hidden></canvas>
+        <div id="fog-select" hidden></div>
+        <svg id="fog-preview" aria-hidden="true"></svg>
+        <div id="tokens"></div>
+        <svg id="walls" aria-hidden="true"></svg>
+        <svg id="templates" aria-hidden="true"></svg>
+        <svg id="tpl-preview" aria-hidden="true"></svg>
+        <svg id="rulers" aria-hidden="true"></svg>
+        <div id="pings"></div>
+      </div>
+      <div id="dice-layer" aria-hidden="true"></div>
+      <div id="paused-banner" hidden><b>Paused</b><span>The GM has paused the game.</span></div>
+      <div id="map-empty" class="map-empty" hidden></div>
+      <div id="hotbar" hidden aria-label="Your hero"></div>
+      <div id="tpl-bar" hidden aria-label="Spell template">
+        <div class="tpl-kinds" role="group" aria-label="Shape">
+          <button type="button" data-kind="circle" data-tip="Circle, sphere or cylinder: aimed at a point">◯ Circle</button>
+          <button type="button" data-kind="cone" data-tip="Cone: starts at a point, widens as it goes">◣ Cone</button>
+          <button type="button" data-kind="cube" data-tip="Cube: a square starting at one edge">▢ Cube</button>
+          <button type="button" data-kind="line" data-tip="Line: a long, narrow strip">▬ Line</button>
+        </div>
+        <label>Size <input id="tpl-size" type="number" min="5" max="500" step="5" value="20"> ft</label>
+        <label id="tpl-width-wrap" hidden>Wide <input id="tpl-width" type="number" min="5" max="100" step="5" value="5"> ft</label>
+        <span id="tpl-name" class="tpl-name"></span>
+        <button type="button" id="tpl-clear" class="link" data-tip="Remove the templates you placed">Clear mine</button>
+        <button type="button" id="tpl-clear-all" class="link danger gm-only" hidden data-tip="Remove every template">Clear all</button>
+        <button type="button" id="tpl-done" class="tile small">Done</button>
+        <span id="tpl-hint" class="hint"></span>
+      </div>
+      <div id="tool-bar" class="map-bar" hidden role="toolbar" aria-label="Tool options"></div>
+      <div id="combat-strip" hidden aria-label="Turn order"></div>
+      <div id="target-chip" class="map-chip" hidden aria-live="polite"></div>
+      <div id="sel-bar" class="map-bar" hidden role="toolbar" aria-label="Picked tokens"></div>
+      <button type="button" id="sidebar-toggle" title="Hide the sidebar · \" aria-label="Hide the sidebar" aria-controls="sidebar" aria-expanded="true">›<span class="unread" hidden></span></button>
+
+      <!-- Scene tools, down the left edge like other virtual tabletops -->
+      <nav id="scene-tools" aria-label="Map tools">
+        <div class="tool-group">
+          <button data-tool="select" class="active" data-tip="Select & move tokens · S" aria-label="Select and move"><i class="ico" style="--ico:url(/icons/svg/mouse.svg)"></i></button>
+          <button data-tool="ruler" data-tip="Measure distance · M" aria-label="Measure distance"><i class="ico ruler-ico"></i></button>
+          <button data-tool="ping" data-tip="Ping a spot for everyone · P (or double-click the map)" aria-label="Ping"><i class="ico pin-ico"></i></button>
+          <button data-tool="template" data-tip="Spell templates: circles, cones, cubes, lines · T" aria-label="Spell templates"><i class="ico tpl-ico"></i></button>
+        </div>
+        <div class="tool-group gm-only" id="fog-tool-group" hidden>
+          <span class="tool-label">Fog</span>
+          <button data-tool="reveal" data-tip="Reveal fog · V" aria-label="Reveal fog"><i class="ico" style="--ico:url(/icons/svg/action/search.svg)"></i></button>
+          <button data-tool="hide" data-tip="Cover with fog · X" aria-label="Cover with fog"><i class="ico" style="--ico:url(/icons/svg/action/hide.svg)"></i></button>
+          <div class="fog-shapes" id="fog-shapes" hidden>
+            <button data-fogshape="rect" data-tip="Squares: drag a box" aria-label="Paint fog in squares">▭</button>
+            <button data-fogshape="circle" data-tip="Circle: drag out from the centre" aria-label="Paint fog in a circle">◯</button>
+            <button data-fogshape="brush" data-tip="Brush: paint freely · [ and ] change the size" aria-label="Paint fog with a brush">✎</button>
+          </div>
+        </div>
+        <div class="tool-group gm-only">
+          <span class="tool-label">Walls</span>
+          <button data-tool="wall" data-tip="Draw walls · L (options appear over the map)" aria-label="Draw walls"><i class="ico wall-ico"></i></button>
+          <button data-tool="door" data-tip="Draw doors · click a door with Select to open it" aria-label="Draw doors"><i class="ico door-ico"></i></button>
+          <button data-tool="light" id="light-tool" data-tip="Place lights · click the map (options appear over the map)" aria-label="Place lights"><i class="ico light-ico"></i></button>
+          <button data-act="pause" id="pause-btn" data-tip="Pause the game · Space" aria-label="Pause the game">❚❚</button>
+          <button data-act="combat" id="combat-btn" data-tip="Start combat: roll initiative for everyone on this map" aria-label="Start combat"><i class="ico" style="--ico:url(/icons/svg/action/attack.svg)"></i></button>
+        </div>
+        <div class="tool-group">
+          <button data-act="zoom-in" data-tip="Zoom in · +" aria-label="Zoom in">+</button>
+          <button data-act="zoom-reset" id="zoom-level" data-tip="Zoom level · click for 100%" aria-label="Reset zoom to 100%">100%</button>
+          <button data-act="zoom-out" data-tip="Zoom out · −" aria-label="Zoom out">−</button>
+          <button data-act="fit" data-tip="Fit the whole map · F" aria-label="Fit the map"><i class="ico" style="--ico:url(/icons/svg/size.svg)"></i></button>
+          <button data-act="hero" data-tip="Find my hero · H" aria-label="Find my hero"><i class="ico" style="--ico:url(/icons/svg/actors/character.svg)"></i></button>
+        </div>
+        <div class="tool-group">
+          <button data-act="help" data-tip="How to play · ?" aria-label="How to play">?</button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ———— Sidebar ———— -->
+    <aside id="sidebar">
+      <div id="panel">
+
+      <!-- Dice & chat: a floating window (moved out of the sidebar at startup) -->
+      <section id="chat-win" class="float-win" data-win="chat">
+        <header class="win-head">
+          <span class="win-title">Chat &amp; dice</span>
+          <button class="win-btn win-dock" title="Pop out as a floating window" aria-label="Pop out as a floating window">⇱</button>
+          <button class="win-btn win-min" title="Minimise" aria-label="Minimise chat">–</button>
+        </header>
+        <div class="win-body">
+        <div id="log" aria-live="polite"></div>
+
+        <div class="card tray">
+          <div id="dice-bar">
+            <button data-die="4" title="Roll a d4"><i class="shape d4"></i>d4</button>
+            <button data-die="6" title="Roll a d6"><i class="shape d6"></i>d6</button>
+            <button data-die="8" title="Roll a d8"><i class="shape d8"></i>d8</button>
+            <button data-die="10" title="Roll a d10"><i class="shape d10"></i>d10</button>
+            <button data-die="12" title="Roll a d12"><i class="shape d12"></i>d12</button>
+            <button data-die="20" title="Roll a d20" class="d20"><i class="shape d20"></i>d20</button>
+            <button data-die="100" title="Roll a d100"><i class="shape d100"></i>d100</button>
+          </div>
+          <div class="tray-row">
+            <div class="btn-pair">
+              <button class="tile" data-adv="kh" title="Roll 2d20, keep the higher">Advantage</button>
+              <button class="tile" data-adv="kl" title="Roll 2d20, keep the lower">Disadvantage</button>
+            </div>
+            <div class="mod" title="Added to every roll from the tray">
+              <span class="label">Mod</span>
+              <button type="button" class="step" data-step="-1" aria-label="Lower modifier">−</button>
+              <input id="dice-mod" type="number" value="0" min="-20" max="20" aria-label="Modifier">
+              <button type="button" class="step" data-step="1" aria-label="Raise modifier">+</button>
+            </div>
+          </div>
+          <div class="tray-row small">
+            <label class="check" title="Only you and the GM see this roll"><input type="checkbox" id="dice-private"> Secret roll</label>
+            <label class="check" title="Show 3D dice rolling on the map"><input type="checkbox" id="dice-3d" checked> 3D dice</label>
+            <label class="check" title="Dice clatter when they land"><input type="checkbox" id="dice-sound" checked> Sound</label>
+            <button id="log-clear" class="link gm-only" title="Clear the log for everyone">Clear log</button>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat">
+          <input id="chat-input" maxlength="500" autocomplete="off" placeholder="Speak, or roll with /r 2d6+3">
+          <button type="submit" class="tile">Send</button>
+        </form>
+        <p class="hint"><code>/r 1d20+5 Perception</code> · <code>/r 2d20kh1+3</code> · <code>/r 4d6kh3</code> · <code>/gr</code> secret</p>
+        </div>
+      </section>
+
+      <!-- Initiative -->
+      <section id="tab-init" class="tab active">
+        <p id="init-docked-note" class="hint" hidden>The turn order is in its own window. <button type="button" id="init-redock" class="link">Put it back here</button></p>
+        <div id="init-body">
+        <div class="init-head">
+          <div class="round"><span class="label">Round</span><b id="round">1</b></div>
+          <button type="button" id="init-undock" class="win-btn" title="Pop the turn order out into its own window" aria-label="Pop out the turn order">⧉</button>
+          <div class="gm-only btn-row">
+            <button id="init-prev" class="tile" title="Previous turn" aria-label="Previous turn">◀</button>
+            <button id="init-next" class="plaque small" title="Next turn">Next turn</button>
+          </div>
+        </div>
+        <div class="gm-only btn-row spread init-tools">
+          <button type="button" id="init-start" class="tile" title="Roll initiative for everyone on this map at once">Start combat…</button>
+          <span class="btn-row">
+            <button id="init-sort" class="link" title="Put the order back highest first (it sorts itself as people roll)">Sort</button>
+            <button id="init-clear" class="link" title="Clear the turn order">End combat</button>
+          </span>
+        </div>
+        <div id="init-pending" class="init-pending" hidden></div>
+        <ol id="init-list"></ol>
+        <p id="init-empty" class="empty">No one has drawn steel yet. <span class="gm-only">Press <b>Start combat</b> to roll for everyone on the map.</span></p>
+
+        <p class="hint player-only">To join combat, right-click your hero's token and choose <b>Initiative</b>, or wait for the GM to start combat.</p>
+        <label class="check gm-only" title="Shows an End my turn button to the player whose turn it is"><input type="checkbox" id="opt-end-turn"> Players can end their own turn</label>
+        <details class="gm-only init-more">
+          <summary>＋ Someone not on the map</summary>
+          <form id="init-form" class="stack">
+            <label class="field">Name <input id="init-name" maxlength="40" required></label>
+            <div class="row">
+              <label class="field">Bonus <input id="init-mod" type="number" placeholder="+0" title="Initiative bonus (Dex modifier)" min="-20" max="20"></label>
+              <label class="field">Total <input id="init-value" type="number" placeholder="roll" title="Already rolled? Enter the total. Leave empty to roll d20 + bonus." min="-50" max="100"></label>
+            </div>
+            <div class="row spread">
+              <label class="check"><input type="checkbox" id="init-hidden"> Hidden from players</label>
+              <button type="submit" class="tile">Add</button>
+            </div>
+          </form>
+        </details>
+        </div>
+      </section>
+
+      <!-- Tokens -->
+      <section id="tab-tokens" class="tab">
+        <div class="card stack gm-only token-add-card">
+          <button type="button" id="token-add" class="plaque small">Add a token…</button>
+          <p class="hint">Search the Codex for a creature (its stat block brings its art, hit points, AC and initiative bonus), or make a plain token with any name.</p>
+        </div>
+        <div class="divider gm-only" aria-hidden="true"></div>
+        <h3>On the map</h3>
+        <ul id="token-list"></ul>
+      </section>
+
+      <!-- Party -->
+      <section id="tab-party" class="tab">
+        <div id="party-list-view" class="stack">
+          <div class="gm-only btn-row party-rest" id="party-rest">
+            <span class="sec-label">The party</span>
+            <button type="button" class="tile small" id="party-short" title="Everyone gets their short-rest features back and is asked to spend hit dice">Short rest…</button>
+            <button type="button" class="tile small" id="party-long" title="Full hit points, spell slots, features, half their hit dice">Long rest…</button>
+          </div>
+          <ul id="party-list"></ul>
+          <p id="party-empty" class="empty"><span class="gm-only">No heroes yet. Create one here or bring one in from D&amp;D Beyond, then choose who plays it.</span><span class="player-only">The GM hasn't given you a hero yet. Once they do, your character sheet appears here.</span></p>
+          <div class="divider gm-only" aria-hidden="true"></div>
+          <details id="create-card" class="card fold gm-only">
+            <summary><h3>Create a hero here</h3><span class="hint">No D&amp;D Beyond needed</span></summary>
+            <form id="create-form" class="stack">
+              <div class="row">
+                <label class="field grow">Name <input id="create-name" maxlength="60" required></label>
+                <label class="field gm-only">Played by <select id="create-owner"></select></label>
+              </div>
+              <div class="row portrait-row">
+                <span id="create-portrait" class="hero-face" aria-hidden="true"></span>
+                <button type="button" id="create-portrait-btn" class="tile">Choose a portrait…</button>
+                <button type="submit" class="plaque small">Create</button>
+              </div>
+              <p class="hint">The hero starts at level 0. Whoever plays it (or you) opens its sheet and builds level 1 there: class, species, background, scores and gear.</p>
+            </form>
+          </details>
+          <div id="builder-host" hidden>
+            <form id="build-form" class="stack builder">
+              <div class="row">
+                <label class="field">Class <select id="create-class"></select></label>
+                <label class="field">Species <input id="create-race" maxlength="60" placeholder="Dwarf" list="species-list" autocomplete="off"><datalist id="species-list"></datalist></label>
+                <label class="field">Background <input id="create-bg" maxlength="60" placeholder="Soldier" list="bg-list" autocomplete="off"><datalist id="bg-list"></datalist></label>
+              </div>
+              <div id="create-custom-class" class="row" hidden>
+                <label class="field">Class name <input id="create-class-name" maxlength="40" placeholder="Blood Hunter"></label>
+                <label class="field">Hit die <select id="create-hd"><option>6</option><option selected>8</option><option>10</option><option>12</option></select></label>
+                <label class="field">Casting
+                  <select id="create-caster"><option value="none">None</option><option value="full">Full</option><option value="half">Half</option><option value="half24">Half (2024)</option><option value="third">Third</option><option value="pact">Pact</option></select>
+                </label>
+                <label class="field">With <select id="create-ability"><option value="">—</option><option>INT</option><option>WIS</option><option>CHA</option></select></label>
+              </div>
+              <div id="create-choices" class="stack" hidden></div>
+              <div id="create-origin" class="stack create-origin" hidden></div>
+              <h4 class="lu-sub">Ability scores</h4>
+              <div class="row score-method" id="score-method">
+                <button type="button" class="tile small on" data-method="array">Standard array</button>
+                <button type="button" class="tile small" data-method="buy">Point buy</button>
+                <button type="button" class="tile small" data-method="manual">Enter them</button>
+              </div>
+              <div id="create-scores" class="create-scores"></div>
+              <div id="build-spells" class="stack" hidden></div>
+              <div class="row spread">
+                <span class="hint">SRD classes add their level 1 features, saving throws and hit points. Everything can be changed afterwards on the sheet.</span>
+                <button type="submit" class="plaque small">Finish level 1</button>
+              </div>
+            </form>
+          </div>
+          <form id="import-form" class="card stack gm-only">
+            <h3>Bring a hero from D&amp;D Beyond</h3>
+            <label class="field">Character link <input id="import-url" autocomplete="off" placeholder="https://www.dndbeyond.com/characters/12345678"></label>
+            <div class="row spread">
+              <label class="field gm-only">Played by <select id="import-owner"></select></label>
+              <button type="submit" class="tile">Import</button>
+            </div>
+            <p class="hint">The character must be <b>public</b>. In D&amp;D Beyond, open the character, then Manage → Character Settings → Character Privacy → Public. Import again any time to pick up a level-up. Your damage taken at the table is kept.</p>
+            <details class="paste">
+              <summary>D&amp;D Beyond won't connect? Paste the data instead</summary>
+              <ol class="hint">
+                <li>In your browser, open <code>character-service.dndbeyond.com/character/v5/character/</code> followed by your character's number.</li>
+                <li>Press Ctrl+A, then Ctrl+C, and paste it below.</li>
+              </ol>
+              <textarea id="import-json" rows="4" placeholder='{"id":0,"success":true, …'></textarea>
+              <button type="button" id="import-json-btn" class="tile">Import pasted data</button>
+            </details>
+          </form>
+        </div>
+      </section>
+
+      <!-- Scene (GM): this map -->
+      <section id="tab-scene" class="tab gm-only">
+        <div class="scene-head"><span class="hint">Setting up</span> <b id="scene-name-head"></b> <button type="button" class="link" id="scene-other" title="Switch maps in the Campaign tab">Other maps ›</button></div>
+        <details class="card fold map-fold" data-fold="image" open>
+          <summary><h3>Map picture</h3><span class="fold-state" id="fs-image"></span></summary>
+          <div class="stack">
+            <label class="file-plaque"><input id="map-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><span class="plaque-light">Upload a map…</span></label>
+            <button id="map-remove" class="link danger">Remove map image</button>
+            <div id="map-size-row" class="row">
+              <label class="field">Width (squares) <input id="map-w" type="number" min="2" max="200"></label>
+              <label class="field">Height (squares) <input id="map-h" type="number" min="2" max="200"></label>
+            </div>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="grid">
+          <summary><h3>Grid</h3><span class="fold-state" id="fs-grid"></span></summary>
+          <div class="stack">
+            <label class="check"><input type="checkbox" id="grid-show"> Show grid</label>
+            <div class="row">
+              <label class="field">Square size (px) <input id="grid-size" type="number" min="10" max="400" step="0.5"></label>
+              <label class="field">Lines
+                <select id="grid-color"><option value="dark">Dark</option><option value="light">Light</option></select>
+              </label>
+            </div>
+            <div class="row">
+              <label class="field">Shift X <input id="grid-ox" type="number" min="-400" max="400" step="0.5"></label>
+              <label class="field">Shift Y <input id="grid-oy" type="number" min="-400" max="400" step="0.5"></label>
+            </div>
+            <p class="hint">If your map has a grid printed on it, set the square size and shift until the lines match. One square is 5 ft.</p>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="vision">
+          <summary><h3>Vision</h3><span class="fold-state" id="fs-vision"></span></summary>
+          <div class="stack">
+            <div class="vision-modes" role="radiogroup" aria-label="What players see on this map">
+              <button type="button" role="radio" data-vmode="open">Open</button>
+              <button type="button" role="radio" data-vmode="fog">Fog</button>
+              <button type="button" role="radio" data-vmode="explore">Explore</button>
+              <button type="button" role="radio" data-vmode="lit">Lit dungeon</button>
+            </div>
+            <p class="vision-says" id="vision-says"></p>
+            <div class="row" id="vision-fog-row">
+              <button id="fog-reveal-all" class="tile">Reveal all</button>
+              <button id="fog-cover-all" class="tile">Cover all</button>
+            </div>
+            <div class="stack" id="vision-lit">
+              <label class="field">Ambient light
+                <select id="light-ambient">
+                  <option value="bright">Daylight: everything is lit</option>
+                  <option value="dim">Dusk: dim light everywhere</option>
+                  <option value="dark">Dark: only lights and darkvision</option>
+                </select>
+              </label>
+              <div class="row">
+                <label class="field">Light to place
+                  <select id="light-preset">
+                    <option value="torch">Torch (20/40 ft)</option>
+                    <option value="candle">Candle (5/10 ft)</option>
+                    <option value="lamp">Lamp (15/45 ft)</option>
+                    <option value="lantern">Hooded lantern (30/60 ft)</option>
+                    <option value="spell">Light spell (20/40 ft)</option>
+                    <option value="dancing">Dancing light (10 ft dim)</option>
+                    <option value="continual">Continual flame (20/40 ft)</option>
+                    <option value="daylight">Daylight spell (60/120 ft; dispels Darkness it touches)</option>
+                    <option value="darkness">Darkness spell (15 ft; even darkvision fails, dispels Light spells it touches)</option>
+                  </select>
+                </label>
+                <button id="light-place" class="tile">Place lights</button>
+              </div>
+              <div class="row"><button id="lights-clear" class="tile">Remove all lights</button><span id="lights-count" class="hint"></span></div>
+              <p class="hint">Light stops at walls and closed doors. Give a creature its own light (or a Darkness spell), darkvision or blindsight from its token card (double-click it). Heroes' senses come from their sheets.</p>
+            </div>
+            <details class="vision-more">
+              <summary>More: the separate switches</summary>
+              <div class="stack">
+                <label class="check"><input type="checkbox" id="fog-enabled"> Cover the map in fog</label>
+                <div class="row">
+                  <label class="check" title="As a player's token moves, the fog lifts from what it can see. Walls and closed doors block it."><input type="checkbox" id="fog-explore"> Heroes clear the fog as they explore</label>
+                  <label class="field" id="vision-sight">Sight <select id="fog-sight"><option value="30">30 ft</option><option value="60" selected>60 ft</option><option value="120">120 ft</option><option value="0">No limit</option></select></label>
+                </div>
+                <label class="check"><input type="checkbox" id="opt-los"> Line of sight: players only see what their heroes can see right now</label>
+                <label class="check"><input type="checkbox" id="opt-los-shared"> The party shares sight (everyone sees what any hero sees)</label>
+                <label class="check"><input type="checkbox" id="light-enabled"> Dynamic lighting (it brings line of sight with it)</label>
+              </div>
+            </details>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="walls">
+          <summary><h3>Walls &amp; doors</h3><span class="fold-state" id="fs-walls"></span></summary>
+          <div class="stack">
+            <p class="hint">Draw walls and doors with the <b>Wall</b> and <b>Door</b> tools on the map's left toolbar: click to start, click each corner, double-click or press Esc to finish. Right-click a wall to remove it. With the select tool, click a door to open or close it; <b>right-click a door to lock or unlock it</b>. Players can open and close doors that are unlocked and next to their hero.</p>
+            <p class="hint">Closed walls and doors stop players walking through, and block sight in the Explore and Lit dungeon modes (and wherever line of sight is on).</p>
+            <div class="row"><button id="walls-clear" class="tile">Remove all walls</button><span id="walls-count" class="hint"></span></div>
+            <p class="hint">While drawing: <b>Ctrl+Z</b> undoes the last walls you added, <b>Shift</b> keeps a line straight, new points snap onto existing corners, and you can <b>drag a corner</b> to move every wall that meets there.</p>
+            <div class="row">
+              <label class="field">Detect from the picture
+                <select id="detect-solid"><option value="dark">Dark parts are rock</option><option value="light">Light parts are rock</option></select>
+              </label>
+              <label class="field">Threshold (0 = auto)
+                <input type="number" id="detect-thr" min="0" max="255" value="0">
+              </label>
+            </div>
+            <div class="row"><button id="detect-run" class="tile">Detect walls</button><button id="detect-add" class="tile" hidden>Add them</button><button id="detect-cancel" class="tile" hidden>Cancel</button></div>
+            <p class="hint" id="detect-msg"></p>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="enc">
+          <summary><h3>Encounters</h3><span class="fold-state" id="fs-enc"></span></summary>
+          <div class="stack">
+            <p class="hint">Save the monsters on the map as a group, then drop it on any map, in the same formation. Counts can be dice, like 2d4.</p>
+            <ul id="enc-list" class="enc-list"></ul>
+            <div class="row">
+              <input id="enc-name" maxlength="60" placeholder="Name (optional)">
+              <button id="enc-save" class="tile" title="Saves every creature on this map that isn't a hero">Save monsters here</button>
+            </div>
+            <div class="row">
+              <label class="check"><input type="checkbox" id="enc-init"> Roll initiative when placed</label>
+              <label class="check"><input type="checkbox" id="enc-hidden"> Hidden from players</label>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Campaign (GM) -->
+      <section id="tab-campaign" class="tab gm-only">
+        <details class="card fold map-fold" data-fold="maps" open>
+          <summary><h3>Maps</h3><span class="fold-state" id="fs-maps"></span></summary>
+          <div class="stack">
+            <p class="hint">Each map has its own picture, grid, tokens, walls and fog. Use one for every floor or location, and switch when the party moves on. Players only see the map the table is on.</p>
+            <ul id="scene-list" class="scene-list"></ul>
+            <label class="check"><input type="checkbox" id="scene-bring" checked> The party comes along when I switch</label>
+            <div class="row">
+              <button id="scene-add" class="tile">New blank map</button>
+              <button id="scene-copy" class="tile" title="A new map with this one's picture, grid and walls, but no tokens or fog: handy for another floor">Copy this map's setup</button>
+            </div>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="music">
+          <summary><h3>Music</h3><span class="fold-state" id="fs-music"></span></summary>
+          <div class="stack">
+            <p class="hint">Add MP3, OGG, WAV or M4A files. Everyone hears the same moment of the track, and each player sets their own volume with the speaker at the top.</p>
+            <label class="file-plaque"><input id="music-file" type="file" accept="audio/*,.mp3,.ogg,.wav,.m4a" multiple><span class="plaque-light">Add music…</span></label>
+            <div id="music-now" class="music-now"></div>
+            <ol id="music-list" class="music-list"></ol>
+            <div class="row">
+              <label class="field">When a track ends
+                <select id="music-repeat"><option value="all">Play the next one</option><option value="one">Repeat it</option><option value="off">Stop</option></select>
+              </label>
+              <label class="field">Volume for everyone <input id="music-volume" type="range" min="0" max="1" step="0.05"></label>
+            </div>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="invite">
+          <summary><h3>Invite players</h3><span class="fold-state" id="fs-invite"></span></summary>
+          <div class="stack">
+            <div class="row">
+              <input id="invite-link" readonly aria-label="Player link" class="grow">
+              <button id="invite-copy" class="tile">Copy</button>
+            </div>
+            <p id="invite-local-warning" class="hint warn" hidden><b>This link only works on your own PC.</b> To invite friends over the internet, close the table and start it with <b>start-online.bat</b>. The online link then appears here.</p>
+            <p class="hint">Never share your own GM link. It gives full control of the table.</p>
+            <p class="hint"><a id="player-preview" href="/?player" target="_blank" rel="noopener">Open a player view</a> to see what your players see.</p>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="carry">
+          <summary><h3>Carrying</h3><span class="fold-state" id="fs-carry"></span></summary>
+          <div class="stack">
+            <p class="hint">Every sheet adds up what its hero carries (coins weigh nothing) against a carrying capacity of 15 × Strength. Past that, the hero's speed drops to 5 ft.</p>
+            <label class="check"><input type="checkbox" id="opt-encumbrance"> Encumbrance: over 5 × Strength costs 10 ft of speed, over 10 × Strength costs 20 ft</label>
+          </div>
+        </details>
+        <details class="card fold map-fold" data-fold="campaign">
+          <summary><h3>Campaign name</h3><span class="fold-state" id="fs-campaign"></span></summary>
+          <div class="stack">
+            <label class="field">Name <input id="campaign-input" maxlength="60"></label>
+          </div>
+        </details>
+      </section>
+      </div>
+      <nav id="tabs" class="rail" role="tablist" aria-label="Panels">
+        <button data-tab="init" role="tab" class="active" title="Combat: the turn order" aria-label="Combat"><i class="ico" style="--ico:url(/icons/svg/action/attack.svg)"></i><span>Combat</span></button>
+        <button data-tab="party" role="tab" title="Party: heroes and their sheets" aria-label="Party"><i class="ico" style="--ico:url(/icons/svg/actors/group.svg)"></i><span>Party</span></button>
+        <button data-tab="tokens" role="tab" title="Tokens on this map" aria-label="Tokens"><i class="ico" style="--ico:url(/icons/svg/actors/npc.svg)"></i><span>Tokens</span></button>
+        <button data-tab="bestiary" role="tab" class="gm-only" title="Codex: monsters, items and your library (opens big) · K" aria-label="Codex"><i class="ico" style="--ico:url(/icons/svg/monster.svg)"></i><span>Codex</span></button>
+        <button data-tab="scene" role="tab" class="gm-only" title="Scene: this map’s picture, grid, walls, light, fog and encounters" aria-label="Scene"><i class="ico" style="--ico:url(/icons/svg/behaviors/difficult-terrain.svg)"></i><span>Scene</span></button>
+        <button data-tab="campaign" role="tab" class="gm-only" title="Campaign: maps, music, invites and settings" aria-label="Campaign"><i class="ico" style="--ico:url(/icons/svg/ink-pot.svg)"></i><span>Campaign</span></button>
+      </nav>
+    </aside>
+  </main>
+
+  <!-- Codex (GM): a big window over the map -->
+  <section id="codex-win" class="float-win codex-win gm-only" data-win="codex" hidden role="dialog" aria-label="Codex">
+    <header class="win-head">
+      <span class="win-title">Codex</span>
+      <button class="win-btn win-close" title="Close · Esc" aria-label="Close the Codex">×</button>
+    </header>
+        <div id="tab-bestiary" class="win-body codex-body">
+          <div id="codex-switch" class="segmented" role="tablist">
+            <button data-codex="monsters" class="active">Monsters</button>
+            <button data-codex="items">Items</button>
+            <button data-codex="library">Library</button>
+            <button data-codex="import">Import</button>
+          </div>
+
+          <div id="codex-import" class="stack" hidden>
+            <div class="card stack" id="send-card">
+              <h3>Send pages from D&amp;D Beyond</h3>
+              <p class="hint">Drag this button onto your browser's bookmarks bar (Ctrl+Shift+B shows the bar):</p>
+              <p class="send-link-row"><a id="send-bookmarklet" class="plaque small" href="#" draggable="true">Send to my table</a></p>
+              <p class="hint">Then open any page in this browser (a spell, feat, subclass, magic item or monster, or a whole chapter of a book you own on D&amp;D Beyond) and click the bookmark. The page arrives below. To send only part of a page, select it first.</p>
+              <ul id="inbox-list" class="inbox-list"></ul>
+            </div>
+            <div class="card stack">
+              <h3>Bring in a batch</h3>
+              <p class="hint">Paste stat blocks, spells, magic items, feats or rules, copied from D&amp;D Beyond, a PDF or your own notes. Put a line with <code>---</code> between entries. Or load a file: <b>.txt</b> or <b>.md</b>, a spreadsheet saved as <b>.csv</b>, or <b>.json</b>.</p>
+              <textarea id="import-text" rows="9" placeholder="Ash Wraith&#10;Medium undead, neutral evil&#10;Armor Class 13&#10;Hit Points 45 (10d8)&#10;…&#10;---&#10;Ember Lash&#10;1st-level evocation&#10;Casting Time: 1 action&#10;…"></textarea>
+              <div class="row import-file-row">
+                <label class="file-plaque"><input id="import-file" type="file" accept=".txt,.md,.csv,.tsv,.json"><span class="plaque-light">Load a file…</span></label>
+                <span id="import-file-name" class="hint"></span>
+              </div>
+              <div class="row">
+                <label class="field">When the kind isn't obvious
+                  <select id="import-kind">
+                    <option value="note">Note</option><option value="rule">Rule</option><option value="handout">Handout</option>
+                    <option value="spell">Spell</option><option value="item">Item</option><option value="feat">Feat</option><option value="monster">Monster</option>
+                  </select>
+                </label>
+                <label class="field">Source, if missing <input id="import-source" maxlength="60" placeholder="e.g. My homebrew"></label>
+              </div>
+              <label class="field" id="import-split-wrap" hidden>Split into entries at
+                <select id="import-split"></select>
+              </label>
+              <div class="row spread">
+                <span class="hint">Templates: <button type="button" class="link" data-template="txt">text</button> · <button type="button" class="link" data-template="csv">spreadsheet</button> · <button type="button" class="link" data-template="json">JSON</button></span>
+                <button id="import-read" type="button" class="tile">Read it</button>
+              </div>
+            </div>
+            <div id="import-preview" class="card stack" hidden>
+              <h3>Check before importing</h3>
+              <p id="import-summary" class="hint"></p>
+              <ul id="import-list"></ul>
+              <label class="field">If something with the same name is already in your Codex
+                <select id="import-mode"><option value="replace">Replace it</option><option value="skip">Keep the old one</option><option value="add">Keep both</option></select>
+              </label>
+              <button id="import-go" type="button" class="plaque">Import</button>
+            </div>
+            <p class="hint">Imported content is stored only on your PC and is never sent to players unless you show or give it to them.</p>
+          </div>
+
+          <div id="codex-items" class="stack" hidden>
+            <div id="items-list-view" class="stack codex-list">
+              <div class="row">
+                <label class="field grow">Search items <input id="items-search" type="search" autocomplete="off" placeholder="longsword, potion, rope…"></label>
+              </div>
+              <div class="row">
+                <label class="field">Kind
+                  <select id="items-kind">
+                    <option value="">All kinds</option>
+                    <option>Weapon</option><option>Armor</option><option>Ammunition</option><option>Gear</option><option>Tool</option>
+                    <option>Potion</option><option>Scroll</option><option>Ring</option><option>Wand</option><option>Staff</option><option>Rod</option>
+                    <option>Wondrous item</option><option>Mount or vehicle</option>
+                  </select>
+                </label>
+                <label class="field">Magic
+                  <select id="items-magic">
+                    <option value="">Any</option>
+                    <option value="mundane">Mundane only</option>
+                    <option value="magic">Magic only</option>
+                    <option>Common</option><option>Uncommon</option><option>Rare</option><option>Very Rare</option><option>Legendary</option><option>Artifact</option>
+                  </select>
+                </label>
+                <label class="field">Source
+                  <select id="items-source">
+                    <option value="">All</option>
+                    <option value="srd">SRD 5.1</option>
+                    <option value="homebrew">Your library</option>
+                  </select>
+                </label>
+              </div>
+              <p id="items-count" class="hint"></p>
+              <ul id="items-list"></ul>
+            </div>
+            <div id="items-detail-view" class="stack codex-detail" hidden>
+              <button id="items-back" class="link back">‹ All items</button>
+              <div id="item-card" class="card statblock"></div>
+              <form id="give-form" class="card stack">
+                <h3>Give to a hero</h3>
+                <div class="row">
+                  <label class="field grow">Hero <select id="give-hero" required></select></label>
+                  <label class="field qty-field">How many <input id="give-qty" type="number" min="1" max="999" value="1"></label>
+                </div>
+                <label class="check"><input type="checkbox" id="give-equipped"> Equipped</label>
+                <div id="give-weapon" class="stack" hidden>
+                  <label class="check"><input type="checkbox" id="give-attack" checked> Add it to the hero's attacks</label>
+                  <label id="give-base-weapon" class="field" hidden>Which weapon is it? <select id="give-base-weapon-select"></select></label>
+                </div>
+                <div id="give-armor" class="stack" hidden>
+                  <label class="check"><input type="checkbox" id="give-wear"> They wear it: set Armour Class</label>
+                  <label id="give-base-armor" class="field" hidden>Which armour is it? <select id="give-base-armor-select"></select></label>
+                </div>
+                <p id="give-preview" class="hint"></p>
+                <label class="check"><input type="checkbox" id="give-announce" checked> Announce it in the chat</label>
+                <button type="submit" class="plaque">Give</button>
+                <p id="give-none" class="hint" hidden>No heroes yet. Create or import one in the Party tab first.</p>
+              </form>
+            </div>
+            <p class="empty codex-empty">Pick an item on the left to read it and give it to a hero.</p>
+          </div>
+
+          <div id="codex-monsters" class="stack">
+          <div id="bestiary-list-view" class="stack codex-list">
+            <div class="row spread">
+              <span class="hint">The campaign's rules (SRD and your books) plus your homebrew</span>
+              <button id="monster-new" class="tile">New monster</button>
+            </div>
+            <div class="row">
+              <label class="field grow">Search monsters <input id="bestiary-search" type="search" placeholder="goblin, dragon, undead…" autocomplete="off"></label>
+              <label class="field cr-filter">Challenge
+                <select id="bestiary-cr">
+                  <option value="">Any</option>
+                  <option value="0-1">0 – 1</option>
+                  <option value="2-4">2 – 4</option>
+                  <option value="5-10">5 – 10</option>
+                  <option value="11-16">11 – 16</option>
+                  <option value="17-30">17+</option>
+                </select>
+              </label>
+            </div>
+            <p id="bestiary-count" class="hint"></p>
+            <ul id="bestiary-list"></ul>
+          </div>
+          <div id="bestiary-monster-view" class="stack codex-detail" hidden>
+            <div class="row spread">
+              <button id="bestiary-back" class="link back">‹ All monsters</button>
+              <span class="btn-row">
+                <button id="monster-copy" class="link" title="Make an editable copy in your homebrew">Copy to homebrew</button>
+                <button id="monster-edit" class="link">Edit</button>
+                <button id="monster-delete" class="link danger">Delete</button>
+              </span>
+            </div>
+            <div id="statblock" class="card statblock"></div>
+            <div class="card stack">
+              <h3>Bring to the table</h3>
+              <div class="row">
+                <label class="field">How many <input id="sb-qty" type="number" min="1" max="20" value="1"></label>
+                <label class="field">Hit points
+                  <select id="sb-hp"><option value="avg">Average</option><option value="roll">Roll each</option></select>
+                </label>
+              </div>
+              <label class="check"><input type="checkbox" id="sb-hidden" checked> Hidden from players until revealed</label>
+              <label class="check"><input type="checkbox" id="sb-init"> Roll initiative too</label>
+              <label class="check"><input type="checkbox" id="sb-secret" checked> Stat block rolls are secret</label>
+              <button id="sb-place" class="plaque">Place on map</button>
+            </div>
+          </div>
+          <form id="monster-editor" class="stack codex-detail" hidden></form>
+          <p class="empty codex-empty">Pick a monster on the left to see its stat block and bring it to the table.</p>
+          </div>
+
+          <div id="codex-library" class="stack" hidden>
+            <div id="library-list-view" class="stack codex-list">
+              <div class="row spread">
+                <span class="hint">Spells, items and rules from your own books</span>
+                <button id="entry-new" class="tile">New entry</button>
+              </div>
+              <label class="check" title="Like letting players read your book at the table. Nothing else in the library is shared."><input type="checkbox" id="opt-share-choices"> Players can pick these spells and feats when they level up</label>
+              <div class="row">
+                <label class="field grow">Search <input id="library-search" type="search" autocomplete="off"></label>
+                <label class="field cr-filter">Kind
+                  <select id="library-kind">
+                    <option value="">All</option>
+                    <option value="spell">Spells</option>
+                    <option value="item">Items</option>
+                    <option value="feat">Feats</option>
+                    <option value="rule">Rules</option>
+                    <option value="handout">Handouts</option>
+                    <option value="note">Notes</option>
+                  </select>
+                </label>
+              </div>
+              <ul id="library-list"></ul>
+            </div>
+            <div id="library-entry-view" class="stack codex-detail" hidden>
+              <div class="row spread">
+                <button id="entry-back" class="link back">‹ Library</button>
+                <span class="btn-row">
+                  <button id="entry-edit" class="link">Edit</button>
+                  <button id="entry-delete" class="link danger">Delete</button>
+                </span>
+              </div>
+              <div id="entry-card" class="card"></div>
+              <button id="entry-share" class="plaque">Show to players</button>
+              <form id="learn-form" class="card stack" hidden>
+                <h3 id="learn-title">Give to a hero</h3>
+                <label class="field">Hero <select id="learn-hero" required></select></label>
+                <label class="check"><input type="checkbox" id="learn-announce" checked> Announce it in the chat</label>
+                <button type="submit" class="tile">Give</button>
+                <p id="learn-none" class="hint" hidden>No heroes yet. Create or import one in the Party tab first.</p>
+              </form>
+            </div>
+            <form id="entry-editor" class="card stack codex-detail" hidden>
+              <h3 id="entry-editor-title">New entry</h3>
+              <label class="field">Name <input id="entry-name" maxlength="80" required></label>
+              <div class="row">
+                <label class="field">Kind
+                  <select id="entry-kind">
+                    <option value="spell">Spell</option><option value="item">Item</option><option value="feat">Feat</option>
+                    <option value="rule">Rule</option><option value="handout">Handout</option><option value="note">Note</option>
+                  </select>
+                </label>
+                <label class="field">Source <input id="entry-source" maxlength="60" placeholder="e.g. Xanathar's p.150"></label>
+              </div>
+              <label class="field">Text <textarea id="entry-text" rows="10" maxlength="8000"></textarea></label>
+              <p class="hint">Dice like 3d6 become clickable rolls. Your library is private to you until you press <b>Show to players</b>.</p>
+              <div class="row spread">
+                <button type="button" id="entry-cancel" class="link">Cancel</button>
+                <button type="submit" class="plaque small">Save</button>
+              </div>
+            </form>
+            <p class="empty codex-empty">Pick an entry on the left to read it, show it to players or give it to a hero.</p>
+          </div>
+          <p class="hint credit">Monsters from the System Reference Document 5.1 by Wizards of the Coast, licensed CC-BY-4.0. Homebrew and library entries are stored only on your PC.</p>
+        </div>
+  </section>
+
+  <!-- Character sheet: docked in the side panel, or floating -->
+  <section id="sheet-win" class="float-win sheet-win" data-win="sheet" hidden>
+    <header class="win-head">
+      <span class="win-title" id="sheet-win-title">Character</span>
+      <button type="button" class="secret-badge tray-secret on" id="sheet-secret" hidden title="Your rolls are secret: only you and the GM see them. Click to roll openly.">Secret</button>
+      <button class="win-btn win-dock" title="Pop out as a floating window" aria-label="Pop out as a floating window">⇱</button>
+      <button class="win-btn win-min" title="Minimise" aria-label="Minimise sheet">–</button>
+      <button class="win-btn win-close" title="Close" aria-label="Close sheet">×</button>
+    </header>
+    <div class="win-body" id="sheet"></div>
+  </section>
+
+  <section id="init-win" class="float-win" data-win="init" hidden>
+    <header class="win-head">
+      <span class="win-title">Turn order</span>
+      <button class="win-btn win-back" title="Put it back in the sidebar" aria-label="Put the turn order back in the sidebar">⇲</button>
+      <button class="win-btn win-min" title="Minimise" aria-label="Minimise turn order">–</button>
+    </header>
+    <div class="win-body" id="init-win-body"></div>
+  </section>
+
+  <!-- The stat block of the monster you're running, beside the map (GM) -->
+  <section id="mon-card" class="float-win mon-card gm-only" data-win="moncard" hidden>
+    <header class="win-head">
+      <span class="win-title" id="mon-card-title">Stat block</span>
+      <button type="button" class="secret-badge" id="mon-secret">Secret</button>
+      <button class="win-btn win-min" title="Minimise" aria-label="Minimise stat block">–</button>
+      <button class="win-btn win-close" title="Close" aria-label="Close stat block">×</button>
+    </header>
+    <div class="win-body" id="mon-card-body"></div>
+  </section>
+
+  <div id="menu" class="hidden" role="menu"></div>
+  <div id="toast" class="hidden" role="status"></div>
+  <script src="/sheet-calc.js"></script>
+  <script src="/origins.js"></script>
+  <script src="/importer.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
